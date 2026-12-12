@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zombie Outbreak – Hold the line. Survive the horde.</title>
+<meta name="description" content="Zombie Outbreak: a fast zombie shooter for PC and Android. Infection, Survival, boss hunts and Zombie Escape against a horde of bots. Multiplayer coming very soon.">
+<meta property="og:title" content="Zombie Outbreak">
+<meta property="og:description" content="Hold the line. Survive the horde. PC $10, Android free. Multiplayer coming very soon.">
+<meta property="og:image" content="https://rajatsharma11210.github.io/zombie-outbreak/store/feature-graphic-1024x500.png">
+<meta property="og:url" content="https://rajatsharma11210.github.io/zombie-outbreak/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="store/icon-512.png">
+<!--
+  LINKS STILL TO COME: when the Gumroad product, the Play test and the APK exist, turn the "Coming soon" buttons
+  (class="btn ... off") back into links: Gumroad product page, Play closed-test opt-in link, APK download.
+  Hosting: push the docs/ folder to GitHub and turn on GitHub Pages (Settings > Pages > branch: main, folder: /docs).
+-->
+<style>
+  :root { --red: #d8261c; --red2: #8a1c14; --bg: #0b0c0e; --card: #15171b; --text: #e9e6e1; --dim: #9a968f; --gold: #f0c35a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; }
+  a { color: inherit; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(11,12,14,0.92); backdrop-filter: blur(6px); border-bottom: 1px solid #222; }
+  nav { max-width: 1100px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 22px; }
+  nav .logo { font-weight: 800; letter-spacing: 1px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  nav .logo img { width: 34px; height: 34px; border-radius: 8px; }
+  nav .logo b { color: var(--red); }
+  nav .links { margin-left: auto; display: flex; gap: 20px; font-size: 15px; }
+  nav .links a { text-decoration: none; color: var(--dim); }
+  nav .links a:hover { color: var(--text); }
+  .hero { position: relative; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden;
+          background: url("store/feature-graphic-1024x500.png") center/cover no-repeat; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,12,14,0) 30%, rgba(11,12,14,0.95) 100%); }
+  .hero .inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; width: 100%; padding: 40px 20px 46px; }
+  .badge { display: inline-block; background: var(--gold); color: #1a1205; font-weight: 800; font-size: 14px; letter-spacing: 1px;
+           padding: 6px 12px; border-radius: 4px; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(34px, 6vw, 64px); margin: 14px 0 4px; line-height: 1.05; text-transform: uppercase; }
+  .hero h1 span { color: var(--red); }
+  .hero p { font-size: 19px; color: #d6d2cc; max-width: 640px; margin: 8px 0 22px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 6px; font-weight: 800; text-decoration: none; font-size: 17px; letter-spacing: 0.5px; }
+  .btn.red { background: var(--red); color: #fff; }
+  .btn.red:hover { background: #f03328; }
+  .btn.ghost { border: 2px solid #4a4a4a; color: var(--text); }
+  .btn.ghost:hover { border-color: #888; }
+  .btn.off { opacity: 0.6; cursor: default; pointer-events: none; }
+  .trailer video { width: 100%; border-radius: 10px; background: #000; display: block; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .shots img { width: 100%; border-radius: 8px; display: block; }
+  section { max-width: 1100px; margin: 0 auto; padding: 64px 20px 0; }
+  h2 { font-size: 30px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 1px; }
+  h2 + .sub { color: var(--dim); margin: 0 0 26px; }
+  .buy { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border: 1px solid #23262c; border-radius: 10px; padding: 26px; }
+  .card h3 { margin: 0 0 4px; font-size: 22px; }
+  .price { font-size: 44px; font-weight: 800; margin: 6px 0; }
+  .price small { font-size: 16px; color: var(--dim); font-weight: 600; }
+  .card ul { padding-left: 20px; color: #cfcac3; margin: 12px 0 20px; }
+  .card .btn { width: 100%; text-align: center; margin-top: 8px; }
+  .note { color: var(--dim); font-size: 14px; margin-top: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .feat { background: var(--card); border-left: 4px solid var(--red); border-radius: 6px; padding: 18px 18px 16px; }
+  .feat h4 { margin: 0 0 6px; font-size: 18px; }
+  .feat p { margin: 0; color: #c9c4bd; font-size: 15px; }
+  .modes .feat { border-left-color: var(--gold); }
+  .soon { background: linear-gradient(90deg, #3a0d0a, #1a0b0a); border: 1px solid #5b1a14; border-radius: 10px; padding: 28px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .soon h3 { margin: 0; font-size: 26px; text-transform: uppercase; }
+  .soon p { margin: 6px 0 0; color: #d6c9c4; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 8px; overflow: hidden; }
+  td, th { padding: 12px 16px; border-bottom: 1px solid #23262c; text-align: left; vertical-align: top; }
+  th { width: 34%; color: var(--dim); font-weight: 600; }
+  details { background: var(--card); border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { color: #c9c4bd; margin: 10px 0 2px; }
+  footer { max-width: 1100px; margin: 70px auto 0; padding: 26px 20px 50px; border-top: 1px solid #222; color: var(--dim); font-size: 14px;
+           display: flex; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--dim); }
+  @media (max-width: 640px) { nav .links { display: none; } .hero { min-height: 480px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="logo" href="#"><img src="store/icon-512.png" alt=""> ZOMBIE <b>OUTBREAK</b></a>
+    <div class="links">
+      <a href="#get">Get the game</a>
+      <a href="#features">Features</a>
+      <a href="#modes">Modes</a>
+      <a href="#trailer">Trailer</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="inner">
+    <span class="badge">Multiplayer coming very soon</span>
+    <h1>Zombie <span>Outbreak</span></h1>
+    <p>Hold the line. Survive the horde. A fast zombie shooter where one bite turns a soldier into the enemy, for Windows PC and Android.</p>
+    <div class="cta">
+      <a class="btn red" href="#get">PC – $10 · coming soon</a>
+      <a class="btn ghost" href="#android">Free on Android</a>
+    </div>
+  </div>
+</div>
+
+<section id="trailer" class="trailer">
+  <h2>Trailer</h2>
+  <p class="sub">Real gameplay, recorded in the game.</p>
+  <video controls preload="metadata" playsinline poster="media/poster.jpg" src="media/trailer-30s.mp4"></video>
+</section>
+
+<section id="get">
+  <h2>Get the game</h2>
+  <p class="sub">The same game on both. PC is a one-time purchase with no ads. Android is free.</p>
+  <div class="buy">
+    <div class="card">
+      <h3>Windows PC</h3>
+      <div class="price">$10 <small>one-time</small></div>
+      <ul>
+        <li>No ads, ever</li>
+        <li>Keyboard and mouse, full graphics</li>
+        <li>All future updates included, multiplayer too</li>
+        <li>One license key works on up to 3 of your computers</li>
+      </ul>
+      <span class="btn red off">Coming soon – $10</span>
+      <p class="note">Sales open very soon. Checkout by Gumroad: you get a download link and your license key by email straight away.</p>
+    </div>
+    <div class="card" id="android">
+      <h3>Android</h3>
+      <div class="price">Free</div>
+      <ul>
+        <li>Touch controls with a movable HUD</li>
+        <li>No ads during the test</li>
+        <li>Later, a few ads between rounds keep it free (never during a fight)</li>
+        <li>Android 8.0 or newer, 64-bit phone</li>
+      </ul>
+      <span class="btn red off">Google Play test – opening soon</span>
+      <span class="btn ghost off">APK download – soon</span>
+      <p class="note">The game is in closed testing on Google Play. The APK works without Google Play: allow "install unknown apps" for your browser when asked.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="soon">
+    <div style="flex:1; min-width: 260px;">
+      <h3>Multiplayer is coming very soon</h3>
+      <p>Right now you fight alongside and against 15 smart bots in every mode. Online matches with your friends are next, and they come to everyone who owns the game, at no extra cost.</p>
+    </div>
+    <a class="btn red" href="#trailer">Watch the trailer</a>
+  </div>
+</section>
+
+<section id="features">
+  <h2>Features</h2>
+  <p class="sub">Built for quick, loud rounds.</p>
+  <div class="grid">
+    <div class="feat"><h4>17 weapons</h4><p>Pistols, SMGs, rifles, shotguns, machine guns and a sniper, each with real recoil, sights and sound. Switch the carbine between burst and full auto.</p></div>
+    <div class="feat"><h4>Gun truck</h4><p>A pickup with a mounted heavy machine gun parks on the map. First to it holds the line: unlimited ammo, just don't let it overheat.</p></div>
+    <div class="feat"><h4>Drones when you fall</h4><p>Dead isn't out. Fly a gunship drone with a 500-round minigun, or a frost drone that drops freeze grenades on the horde.</p></div>
+    <div class="feat"><h4>Zombies with powers</h4><p>Invisible crawlers, leaping ghouls, raging mutants, and walkers that shrug off a hit. Everyone you lose joins them.</p></div>
+    <div class="feat"><h4>Maps</h4><p>A blockade town, a snowed-in research station, the underground Black Site with its deep maze, and long Zombie Escape routes.</p></div>
+    <div class="feat"><h4>Smart bots</h4><p>Bots buy guns, hold rooftops and rooms in squads, move camp during the round, kite bosses and fly drones of their own.</p></div>
+    <div class="feat"><h4>Shop and gear</h4><p>Earn money with every hit. Sandbags, laser mines, freeze grenades, turrets and more.</p></div>
+    <div class="feat"><h4>PC and phone</h4><p>Mouse and keyboard on PC; touch controls with a layout you arrange yourself on Android.</p></div>
+  </div>
+</section>
+
+<section id="modes" class="modes">
+  <h2>Game modes</h2>
+  <p class="sub">A different mode every round, or pick your favourite.</p>
+  <div class="grid">
+    <div class="feat"><h4>Infection</h4><p>Some soldiers turn. Anyone they kill joins the horde. Survive the clock, or become one of them.</p></div>
+    <div class="feat"><h4>Multi Infection</h4><p>Three or four turn at once. A shorter, faster, nastier outbreak.</p></div>
+    <div class="feat"><h4>Survival</h4><p>Hunter zombies that grow stronger every minute. No second lives for anyone.</p></div>
+    <div class="feat"><h4>Behemoth</h4><p>One soldier mutates into an unstoppable boss. Everyone else: take it down together.</p></div>
+    <div class="feat"><h4>Stalker</h4><p>Night and fog. A second boss hunts the squad in the dark. Stick together, flashlights up.</p></div>
+    <div class="feat"><h4>Zombie Escape</h4><p>Run the route, hold the gates, reach the helicopter. Bosses wait at the end.</p></div>
+  </div>
+</section>
+
+<section id="screens">
+  <h2>Screenshots</h2>
+  <p class="sub">PC version, in-game.</p>
+  <div class="shots">
+    <img src="media/shots/shot01.jpg" alt="Zombie Outbreak screenshot 1" loading="lazy">
+    <img src="media/shots/shot02.jpg" alt="Zombie Outbreak screenshot 2" loading="lazy">
+    <img src="media/shots/shot03.jpg" alt="Zombie Outbreak screenshot 3" loading="lazy">
+    <img src="media/shots/shot04.jpg" alt="Zombie Outbreak screenshot 4" loading="lazy">
+    <img src="media/shots/shot05.jpg" alt="Zombie Outbreak screenshot 5" loading="lazy">
+    <img src="media/shots/shot06.jpg" alt="Zombie Outbreak screenshot 6" loading="lazy">
+    <img src="media/shots/shot07.jpg" alt="Zombie Outbreak screenshot 7" loading="lazy">
+    <img src="media/shots/shot08.jpg" alt="Zombie Outbreak screenshot 8" loading="lazy">
+    <img src="media/shots/shot09.jpg" alt="Zombie Outbreak screenshot 9" loading="lazy">
+  </div>
+</section>
+
+<section>
+  <h2>System requirements</h2>
+  <p class="sub">Runs well on most gaming laptops and mid-range phones.</p>
+  <table>
+    <tr><th>PC</th><td>Windows 10 or 11, 64-bit · 4-core CPU · 8 GB RAM · GTX 960 / RX 470 class graphics or better · about 3 GB of disk space · internet once to activate</td></tr>
+    <tr><th>Android</th><td>Android 8.0 or newer · 64-bit (ARM64) · 4 GB RAM recommended · internet for ads</td></tr>
+  </table>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <p class="sub">&nbsp;</p>
+  <details><summary>How do I get my license key?</summary>
+    <p>After you buy on Gumroad you get an email with the download link and your license key. Start the game, paste the key, press ACTIVATE. It needs the internet once; after that you can play offline.</p></details>
+  <details><summary>Can I play on more than one computer?</summary>
+    <p>Yes, one key works on up to 3 of your own computers. If you replace a PC and run out, email rajatsharma11210@gmail.com and we'll reset it.</p></details>
+  <details><summary>Does the PC version have ads?</summary>
+    <p>No. The paid PC version has no ads at all. The free Android version has no ads during the test; later it will show a few between rounds.</p></details>
+  <details><summary>When is multiplayer coming?</summary>
+    <p>Very soon. It's the next big update, and it's free for everyone who already owns the game.</p></details>
+  <details><summary>Is the APK safe to install?</summary>
+    <p>It's the same build that goes to Google Play, signed by us. Only download it from this page. If you prefer, join the Google Play test instead.</p></details>
+  <details><summary>Refunds?</summary>
+    <p>If the game doesn't run on your PC, email us within 14 days of buying and we'll refund you. A refunded key stops working.</p></details>
+</section>
+
+<footer>
+  <span>© 2026 netApp labs</span>
+  <a href="privacy-policy.html">Privacy policy</a>
+  <a href="mailto:rajatsharma11210@gmail.com">rajatsharma11210@gmail.com</a>
+  <span>3D models, sounds and animations by many talented creators: see Credits in the game.</span>
+</footer>
+
+</body>
+</html>
